@@ -125,3 +125,78 @@ json { message: '비밀번호가 틀렸습니다. \n다시 시도해주세요.'}
 status 400
 json { message: 'login fail. try again'}
 ```
+
+# Diary
+
+## diary 생성
+
+```
+POST /api/diary
+```
+
+- Request
+```
+{
+   date : "2020-12-25",
+   mood : '1',
+   content : '너무 행복한 하루였다!'
+}
+```
+
+- Response
+```
+SUCCESS
+status 201
+json { message: '', diary: 생성된_다이어리_정보 }
+
+FAILURE
+status 409
+json { message: '다이어리 작성에 실패했습니다\n다시 시도해주세요', diary: {} }
+```
+
+## diary 조회
+```
+GET /api/diary
+```
+
+- Request
+```
+{}
+```
+
+- Response
+```
+SUCCESS
+status 200
+json {diaries: 모든_다이어리_정보, message: ''  }
+
+FAILURE
+status 404
+json {  diaries: [], message: '데이터를 찾을수 없습니다.\n다시 시도해주세요.' }
+```
+
+## diary 정보 수정
+```
+patch /api/diary
+```
+
+- Request
+```
+{ 
+  diaryId : 다이어리_id,
+  mood : '1',
+  content : '이건 변경된 다이어리'
+}
+```
+
+- Response
+```
+SUCCESS
+status 200
+json { diary: { ...변경된_다이어리_정보, mood, content }, message: '수정이 완료되었습니다' }
+
+FAILURE
+status 400
+json { diary: { ...edittedDiary._doc, mood, content },
+        message: '수정하지 못했습니다\n다시 시도해주세요' }
+```
