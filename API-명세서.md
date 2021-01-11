@@ -197,6 +197,5 @@ json { diary: { ...변경된_다이어리_정보, mood, content }, message: '수
 
 FAILURE
 status 400
-json { diary: { ...edittedDiary._doc, mood, content },
-        message: '수정하지 못했습니다\n다시 시도해주세요' }
+json { diary: {}, message: '수정하지 못했습니다\n다시 시도해주세요' }
 ```
